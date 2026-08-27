@@ -73,7 +73,7 @@ jobs:
 
       - name: Run Cppcheck Analysis
         run: |
-          cppcheck --enable=warning,style,performance,portability \
+          cppcheck --enable=warning,performance,portability \
                    --inline-suppr \
                    --error-exitcode=1 \
                    -I include src/

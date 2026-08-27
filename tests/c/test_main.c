@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include "test_framework.h"
 
+int g_tests_run = 0;
+int g_tests_failed = 0;
+
 // Forward declarations of test suites
 void test_config_init_default(void);
 void test_config_validate_valid(void);

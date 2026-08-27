@@ -162,7 +162,7 @@ static void print_summary(FILE *out, const ens_simulator_t *sim) {
     fprintf(out, "  injected == accepted + dropped   %s\n", ens_stats_validate_invariant(&stats) ? "PASS" : "FAIL");
 }
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *const argv[]) {
     bool human_mode = false;
     bool summary_mode = false;
     const char *input_file = NULL;
