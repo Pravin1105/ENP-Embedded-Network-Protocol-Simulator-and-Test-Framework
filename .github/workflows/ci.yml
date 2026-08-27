@@ -1,0 +1,79 @@
+name: ENP CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gcc-build-and-test:
+    name: GCC Build & C Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run C unit tests (GCC)
+        run: |
+          make clean
+          make test-c
+
+  clang-build-and-test:
+    name: Clang Build & C Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run C unit tests (Clang)
+        run: |
+          make clean
+          CC=clang make test-c
+
+  sanitizers:
+    name: AddressSanitizer & UBSan Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Sanitizer Test Suite
+        run: |
+          make clean
+          make sanitize
+
+  python-integration:
+    name: Python Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python Integration Tests
+        run: |
+          make clean
+          make all
+          python3 tools/run_pytest.py
+
+  static-analysis:
+    name: Static Analysis (cppcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+
+      - name: Run Cppcheck Analysis
+        run: |
+          cppcheck --enable=warning,style,performance,portability \
+                   --inline-suppr \
+                   --error-exitcode=1 \
+                   -I include src/

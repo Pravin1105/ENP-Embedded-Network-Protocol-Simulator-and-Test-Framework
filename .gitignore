@@ -1,0 +1,20 @@
+# Build outputs
+build/
+*.o
+*.a
+*.so
+*.dylib
+ens_sim
+test_runner
+
+# IDE / OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Python cache & test artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
