@@ -206,15 +206,6 @@ embedded-network-protocol-simulator/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml            # GitHub Actions CI multi-job workflow
-├── docs/                     # Baseline specification package
-│   ├── prd.md
-│   ├── architecture.md
-│   ├── rules.md
-│   ├── phases.md
-│   ├── design.md
-│   ├── memory.md             # Persistent memory log
-│   ├── phase_iv_implementation_plan.md
-│   └── walkthrough.md
 ├── include/ens/              # Public C17 header definitions
 │   ├── config.h
 │   ├── types.h
